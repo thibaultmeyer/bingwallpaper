@@ -204,7 +204,7 @@ impl BingWallpaperChanger {
                 .arg("set")
                 .arg("org.cinnamon.desktop.background")
                 .arg("picture-uri")
-                .arg(format!("file://{}", &self.configuration.target_filename))
+                .arg(format!("file://{}", self.configuration.target_filename))
                 .spawn()
                 .expect("Can't change wallpaper");
             child.wait().expect("Can't wait for child process");

@@ -121,18 +121,15 @@ impl BingWallpaperConfiguration {
     /// Resolves file path to use.
     #[allow(deprecated)]
     fn resolve_file_path(file_name: Option<String>) -> String {
-        match file_name {
-            Some(value) => value,
-            None => std::env::home_dir()
-                .map(PathBuf::into_os_string)
-                .map(OsString::into_string)
-                .map(Result::unwrap)
-                .map(|mut location| {
-                    location.push_str("/.bingwallpaper.conf");
-                    location
-                })
-                .filter(|location| Path::new(location.as_str()).exists())
-                .unwrap_or(String::from("/etc/bingwallpaper.conf"))
-        }
+        file_name.unwrap_or_else(|| std::env::home_dir()
+            .map(PathBuf::into_os_string)
+            .map(OsString::into_string)
+            .map(Result::unwrap)
+            .map(|mut location| {
+                location.push_str("/.bingwallpaper.conf");
+                location
+            })
+            .filter(|location| Path::new(location.as_str()).exists())
+            .unwrap_or(String::from("/etc/bingwallpaper.conf")))
     }
 }
