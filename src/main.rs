@@ -23,8 +23,8 @@ fn main() {
     if args.show_version {
         println!(
             "{} version {} ({}/{})",
-            &env!("CARGO_PKG_NAME"),
-            &env!("CARGO_PKG_VERSION"),
+            env!("CARGO_PKG_NAME"),
+            env!("CARGO_PKG_VERSION"),
             env::consts::OS,
             env::consts::ARCH);
 

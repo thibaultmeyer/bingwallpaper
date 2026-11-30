@@ -88,9 +88,9 @@ impl BingWallpaperChanger {
             self.configuration.image_dimension_height)?;
 
         println!("Wallpaper information");
-        println!("  - Title    : {}", &bing_image.title);
-        println!("  - Copyright: {}", &bing_image.copyright);
-        println!("               {}", &bing_image.copyrightlink);
+        println!("  - Title    : {}", bing_image.title);
+        println!("  - Copyright: {}", bing_image.copyright);
+        println!("               {}", bing_image.copyrightlink);
 
         if wallpaper_date_as_str.contains("00000000") || bing_image.startdate != system_date_as_str {
             // Downloads image

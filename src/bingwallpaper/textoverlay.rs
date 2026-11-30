@@ -39,11 +39,12 @@ impl TextOverlay {
             _ => (60i32, 60i32),
         };
 
-        if configuration.text_overlay_position_offset_x.is_some() {
-            pos_x += configuration.text_overlay_position_offset_x.unwrap() as i32
+        if let Some(offset_x) = configuration.text_overlay_position_offset_x {
+            pos_x += offset_x as i32
         }
-        if configuration.text_overlay_position_offset_y.is_some() {
-            pos_y += configuration.text_overlay_position_offset_y.unwrap() as i32;
+
+        if let Some(offset_y) = configuration.text_overlay_position_offset_y {
+            pos_y += offset_y as i32;
         }
 
         let image = ImageReader::open(&configuration.target_filename).unwrap().decode().unwrap();
