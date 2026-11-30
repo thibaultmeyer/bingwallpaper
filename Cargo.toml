@@ -6,26 +6,27 @@ edition = "2021"
 authors = ["Thibault Meyer"]
 license = "MIT"
 readme = "README.md"
-homepage = "https://github.com/thibaultmeyer/bingwallpaper"
 repository = "https://github.com/thibaultmeyer/bingwallpaper"
 keywords = ["bing-wallpaper", "wallpaper", "wallpaper-changer", "bing-wallpaper-api"]
 
 include = ["/src", "LICENSE"]
 publish = false
 
+
 [profile.release]
 lto = true
 
+
 [dependencies]
-ab_glyph = "0.2.29"
-chrono = "0.4.40"
-clap = { version = "4.5.32", features = ["derive"] }
+ab_glyph = "0.2.32"
+chrono = "0.4.45"
+clap = { version = "4.6.10", features = ["derive"] }
 confy = "0.6.1"
-image = "0.25.5"
-imageproc = "0.25.0"
-reqwest = { version = "0.12.12", features = ["blocking", "json"] }
-serde = "1.0.219"
-serde_derive = "1.0.219"
+image = "0.25.10"
+imageproc = "0.25.1"
+reqwest = { version = "0.12.28", features = ["blocking", "json"] }
+serde = "1.0.229"
+serde_derive = "1.0.229"
 winit = "0.29.15"
 
 

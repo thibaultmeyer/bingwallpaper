@@ -31,7 +31,7 @@ fn main() {
         process::exit(0);
     }
 
-    // If request, hide console
+    // If requested, hide console
     #[cfg(target_os = "windows")]
     if args.nowindow {
         let window = unsafe { GetConsoleWindow() };

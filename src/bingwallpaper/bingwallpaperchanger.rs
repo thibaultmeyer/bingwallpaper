@@ -230,7 +230,7 @@ impl BingWallpaperChanger {
         };
     }
 
-    /// Changes the wallpaper with the given picture on MacOS.
+    /// Changes the wallpaper with the given picture on macOS.
     #[cfg(target_os = "macos")]
     fn change_wallpaper_macos(&self) {
         // TODO: copy file with unique filename (hidden file) and apply it!
@@ -248,7 +248,7 @@ impl BingWallpaperChanger {
                 print(error)
             }".as_bytes()).unwrap();
 
-        // MacOS does not refresh the screen if the file name of
+        // macOS does not refresh the screen if the file name of
         // the new wallpaper is the same as the old one.
         let target_filename_as_path = Path::new(&self.configuration.target_filename);
         let tmp_filename_prefix = format!(
