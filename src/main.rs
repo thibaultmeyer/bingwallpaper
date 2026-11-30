@@ -1,6 +1,6 @@
-use std::{env, process, thread};
-use std::thread::{JoinHandle, sleep};
+use std::thread::{sleep, JoinHandle};
 use std::time::Duration;
+use std::{env, process, thread};
 
 use clap::Parser;
 
@@ -26,7 +26,8 @@ fn main() {
             env!("CARGO_PKG_NAME"),
             env!("CARGO_PKG_VERSION"),
             env::consts::OS,
-            env::consts::ARCH);
+            env::consts::ARCH
+        );
 
         process::exit(0);
     }
@@ -57,8 +58,9 @@ fn main() {
 
     // Run
     if args.must_loop {
-        let thread_handle: JoinHandle<()> = thread::Builder::new().name("bingwallpaper".to_string()).spawn(move || {
-            loop {
+        let thread_handle: JoinHandle<()> = thread::Builder::new()
+            .name("bingwallpaper".to_string())
+            .spawn(move || loop {
                 if args.download_only {
                     if let Err(error) = bing_wallpaper_changer.try_download() {
                         println!("Can't download wallpaper: {:?}", error);
@@ -68,8 +70,8 @@ fn main() {
                 }
 
                 sleep(Duration::from_secs(sleep_duration_sec.unwrap_or(900)));
-            }
-        }).unwrap();
+            })
+            .unwrap();
 
         thread_handle.join().unwrap();
     } else if args.download_only {

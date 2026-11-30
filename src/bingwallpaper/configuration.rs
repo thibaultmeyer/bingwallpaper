@@ -19,7 +19,6 @@ pub struct BingWallpaperConfiguration {
     pub(crate) proxy_url: Option<String>,
 }
 
-
 /// `BingWallpaperConfiguration` implements `Default`
 impl Default for BingWallpaperConfiguration {
     fn default() -> Self {
@@ -53,19 +52,30 @@ impl BingWallpaperConfiguration {
     pub fn init_file(file_name_option: Option<String>) {
         // Resolves file name to use
         let file_name = BingWallpaperConfiguration::resolve_file_path(file_name_option);
-        println!("Creating configuration file {:?}... Please wait!", file_name);
+        println!(
+            "Creating configuration file {:?}... Please wait!",
+            file_name
+        );
 
         // Creates configuration structure
         let mut config: BingWallpaperConfiguration = BingWallpaperConfiguration::default();
 
         // Tries to detect best values for image dimensions
         let event_loop = EventLoop::new();
-        let monitor_size: PhysicalSize<u32> = event_loop.unwrap().available_monitors().max().unwrap().size();
-        
+        let monitor_size: PhysicalSize<u32> = event_loop
+            .unwrap()
+            .available_monitors()
+            .max()
+            .unwrap()
+            .size();
+
         config.image_dimension_width = monitor_size.width;
         config.image_dimension_height = monitor_size.height;
 
-        println!("  > Wallpaper dimension: {}x{}", config.image_dimension_width, config.image_dimension_height);
+        println!(
+            "  > Wallpaper dimension: {}x{}",
+            config.image_dimension_width, config.image_dimension_height
+        );
 
         // Target filename ($HOME/.bingwallpaper.png)
         config.target_filename = std::env::home_dir()
@@ -121,15 +131,17 @@ impl BingWallpaperConfiguration {
     /// Resolves file path to use.
     #[allow(deprecated)]
     fn resolve_file_path(file_name: Option<String>) -> String {
-        file_name.unwrap_or_else(|| std::env::home_dir()
-            .map(PathBuf::into_os_string)
-            .map(OsString::into_string)
-            .map(Result::unwrap)
-            .map(|mut location| {
-                location.push_str("/.bingwallpaper.conf");
-                location
-            })
-            .filter(|location| Path::new(location.as_str()).exists())
-            .unwrap_or(String::from("/etc/bingwallpaper.conf")))
+        file_name.unwrap_or_else(|| {
+            std::env::home_dir()
+                .map(PathBuf::into_os_string)
+                .map(OsString::into_string)
+                .map(Result::unwrap)
+                .map(|mut location| {
+                    location.push_str("/.bingwallpaper.conf");
+                    location
+                })
+                .filter(|location| Path::new(location.as_str()).exists())
+                .unwrap_or(String::from("/etc/bingwallpaper.conf"))
+        })
     }
 }

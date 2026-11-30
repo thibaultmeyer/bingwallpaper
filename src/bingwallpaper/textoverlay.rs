@@ -26,16 +26,29 @@ impl TextOverlay {
             return;
         }
 
-        let font = FontRef::try_from_slice(include_bytes!("../../res/font/Ubuntu-Regular.ttf")).unwrap();
+        let font =
+            FontRef::try_from_slice(include_bytes!("../../res/font/Ubuntu-Regular.ttf")).unwrap();
         let font_scale = PxScale::from(30.0);
-        let (mut pos_x, mut pos_y) = match configuration.text_overlay_position.clone().unwrap().to_uppercase().as_str() {
+        let (mut pos_x, mut pos_y) = match configuration
+            .text_overlay_position
+            .clone()
+            .unwrap()
+            .to_uppercase()
+            .as_str()
+        {
             "TOP_LEFT" => (60i32, 60i32),
-            "BOTTOM_LEFT" => (60i32,
-                              configuration.image_dimension_height as i32 - (font_scale.x as i32 * 2) - 60 - 5),
-            "TOP_RIGHT" => (configuration.image_dimension_width as i32 - (12i32 * line2.len() as i32) - 55,
-                            60i32),
-            "BOTTOM_RIGHT" => (configuration.image_dimension_width as i32 - (12i32 * line2.len() as i32) - 55,
-                               configuration.image_dimension_height as i32 - (font_scale.x as i32 * 2) - 60 - 5),
+            "BOTTOM_LEFT" => (
+                60i32,
+                configuration.image_dimension_height as i32 - (font_scale.x as i32 * 2) - 60 - 5,
+            ),
+            "TOP_RIGHT" => (
+                configuration.image_dimension_width as i32 - (12i32 * line2.len() as i32) - 55,
+                60i32,
+            ),
+            "BOTTOM_RIGHT" => (
+                configuration.image_dimension_width as i32 - (12i32 * line2.len() as i32) - 55,
+                configuration.image_dimension_height as i32 - (font_scale.x as i32 * 2) - 60 - 5,
+            ),
             _ => (60i32, 60i32),
         };
 
@@ -47,10 +60,29 @@ impl TextOverlay {
             pos_y += offset_y as i32;
         }
 
-        let image = ImageReader::open(&configuration.target_filename).unwrap().decode().unwrap();
+        let image = ImageReader::open(&configuration.target_filename)
+            .unwrap()
+            .decode()
+            .unwrap();
         let image = RgbImage::from(image);
-        let image = draw_text(&image, Rgb([255u8, 255u8, 255u8]), pos_x, pos_y, font_scale, &font, &line1);
-        let image = draw_text(&image, Rgb([255u8, 255u8, 255u8]), pos_x, pos_y + font_scale.x as i32 + 5, font_scale, &font, &line2);
+        let image = draw_text(
+            &image,
+            Rgb([255u8, 255u8, 255u8]),
+            pos_x,
+            pos_y,
+            font_scale,
+            &font,
+            &line1,
+        );
+        let image = draw_text(
+            &image,
+            Rgb([255u8, 255u8, 255u8]),
+            pos_x,
+            pos_y + font_scale.x as i32 + 5,
+            font_scale,
+            &font,
+            &line2,
+        );
         image.save(&configuration.target_filename).unwrap();
     }
 }

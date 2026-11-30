@@ -1,5 +1,10 @@
 use chrono::{DateTime, Utc};
-#[cfg(any(target_os = "linux", target_os = "freebsd", target_os = "netbsd", target_os = "openbsd"))]
+#[cfg(any(
+    target_os = "linux",
+    target_os = "freebsd",
+    target_os = "netbsd",
+    target_os = "openbsd"
+))]
 use std::env;
 #[cfg(target_os = "windows")]
 use std::ffi::CString;
@@ -85,16 +90,19 @@ impl BingWallpaperChanger {
         // Retrieves information from Bing API
         let bing_image = self.bing_api_client.retrieve_latest_image(
             self.configuration.image_dimension_width,
-            self.configuration.image_dimension_height)?;
+            self.configuration.image_dimension_height,
+        )?;
 
         println!("Wallpaper information");
         println!("  - Title    : {}", bing_image.title);
         println!("  - Copyright: {}", bing_image.copyright);
         println!("               {}", bing_image.copyrightlink);
 
-        if wallpaper_date_as_str.contains("00000000") || bing_image.startdate != system_date_as_str {
+        if wallpaper_date_as_str.contains("00000000") || bing_image.startdate != system_date_as_str
+        {
             // Downloads image
-            self.bing_api_client.download_image(&bing_image, &self.configuration.target_filename)?;
+            self.bing_api_client
+                .download_image(&bing_image, &self.configuration.target_filename)?;
         }
 
         // Overlay
@@ -126,7 +134,7 @@ impl BingWallpaperChanger {
                     let date_time: DateTime<Utc> = modified.into();
                     format!("{}", date_time.format("%Y%m%d"))
                 }
-            }
+            },
         }
     }
 
@@ -140,15 +148,18 @@ impl BingWallpaperChanger {
                 target_os = "freebsd",
                 target_os = "netbsd",
                 target_os = "openbsd"
-            ))] {
+            ))]
+            {
                 self.change_wallpaper_linux();
             }
 
-            #[cfg(target_os = "macos")] {
+            #[cfg(target_os = "macos")]
+            {
                 self.change_wallpaper_macos();
             }
 
-            #[cfg(target_os = "windows")] {
+            #[cfg(target_os = "windows")]
+            {
                 self.change_wallpaper_windows();
             }
         }
@@ -160,9 +171,21 @@ impl BingWallpaperChanger {
     fn exec_apply_wallpaper(&self) {
         // Replaces all variables
         let mut cmd_as_str = self.configuration.exec_apply_wallpaper.clone().unwrap();
-        cmd_as_str = str::replace(&cmd_as_str, "{target_filename}", &self.configuration.target_filename);
-        cmd_as_str = str::replace(&cmd_as_str, "{image_dimension_width}", &self.configuration.image_dimension_width.to_string());
-        cmd_as_str = str::replace(&cmd_as_str, "{image_dimension_height}", &self.configuration.image_dimension_height.to_string());
+        cmd_as_str = str::replace(
+            &cmd_as_str,
+            "{target_filename}",
+            &self.configuration.target_filename,
+        );
+        cmd_as_str = str::replace(
+            &cmd_as_str,
+            "{image_dimension_width}",
+            &self.configuration.image_dimension_width.to_string(),
+        );
+        cmd_as_str = str::replace(
+            &cmd_as_str,
+            "{image_dimension_height}",
+            &self.configuration.image_dimension_height.to_string(),
+        );
 
         // Prepares command to run
         if !cmd_as_str.is_empty() {
@@ -181,9 +204,7 @@ impl BingWallpaperChanger {
             }
 
             // Run command
-            let mut child = cmd_to_run
-                .spawn()
-                .expect("Can't change wallpaper");
+            let mut child = cmd_to_run.spawn().expect("Can't change wallpaper");
             child.wait().expect("Can't wait for child process");
         }
     }
@@ -238,7 +259,8 @@ impl BingWallpaperChanger {
         let swift_script_path = Path::new("/tmp/bingwallpaper.swift");
         let mut file = File::create(swift_script_path).unwrap();
         // Read more: https://developer.apple.com/documentation/appkit/nsscreen/1388393-screens
-        file.write_all("import Cocoa
+        file.write_all(
+            "import Cocoa
             do {
                 for screen in NSScreen.screens {
                     let url = URL(fileURLWithPath: CommandLine.arguments[1])
@@ -246,7 +268,10 @@ impl BingWallpaperChanger {
                 }
             } catch {
                 print(error)
-            }".as_bytes()).unwrap();
+            }"
+            .as_bytes(),
+        )
+        .unwrap();
 
         // macOS does not refresh the screen if the file name of
         // the new wallpaper is the same as the old one.
@@ -254,7 +279,12 @@ impl BingWallpaperChanger {
         let tmp_filename_prefix = format!(
             "{0}/._{1}_",
             target_filename_as_path.parent().unwrap().to_str().unwrap(),
-            target_filename_as_path.file_name().unwrap().to_str().unwrap());
+            target_filename_as_path
+                .file_name()
+                .unwrap()
+                .to_str()
+                .unwrap()
+        );
 
         // Delete old temporary wallpapers
         for dir_entry in fs::read_dir(target_filename_as_path.parent().unwrap()).unwrap() {
@@ -303,7 +333,8 @@ impl BingWallpaperChanger {
                     return Err(format!(
                         "Can't change Virtual Desktop wallpaper for #{:?}\n{:?}",
                         desktop.get_id().unwrap(),
-                        error));
+                        error
+                    ));
                 }
             }
 
@@ -322,7 +353,8 @@ impl BingWallpaperChanger {
                 winuser::SPI_SETDESKWALLPAPER,
                 0,
                 image_path.as_ptr() as *mut c_void,
-                winuser::SPIF_UPDATEINIFILE);
+                winuser::SPIF_UPDATEINIFILE,
+            );
         }
     }
 }
