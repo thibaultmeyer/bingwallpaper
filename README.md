@@ -158,10 +158,6 @@ choose the one that seems best suited to you (crontab, gnome start at launch, et
   configuration file
 * [MAC] Sometime, "Dock" refuse to refresh wallpaper when you are using an application 
   in fullscreen when bingwallpaper try to update wallpaper
-* [WINDOWS] Parameter `--nowindow` (or `-w`) not working if you use Terminal as default
-  console. Terminal don't honor Windows API and don't allow application to detach from
-  terminal. As workaround, you could create a shortcut and configure it to enable the
-  option "legacy console"
 
 
 
