@@ -10,7 +10,7 @@ use bingwallpaper::BingWallpaperConfiguration;
 #[cfg(target_os = "windows")]
 use winapi::um::wincon::GetConsoleWindow;
 #[cfg(target_os = "windows")]
-use winapi::um::winuser::{ShowWindow, SW_HIDE};
+use winapi::um::winuser::{GetForegroundWindow, SetForegroundWindow, ShowWindow, SW_HIDE};
 
 mod bingwallpaper;
 
@@ -35,9 +35,11 @@ fn main() {
     // If requested, hide console
     #[cfg(target_os = "windows")]
     if args.nowindow {
-        let window = unsafe { GetConsoleWindow() };
+        let mut window = unsafe { GetConsoleWindow() };
         if !window.is_null() {
             unsafe {
+                SetForegroundWindow(window);
+                window = GetForegroundWindow();
                 ShowWindow(window, SW_HIDE);
             }
         }
