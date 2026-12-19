@@ -9,8 +9,14 @@ env:
 
 jobs:
     linux-build:
-        name: Release for Linux
-        runs-on: ubuntu-latest
+        name: Release for Linux (${{ matrix.os }})
+        runs-on: ${{ matrix.os }}
+        strategy:
+            matrix:
+                os:
+                    - ubuntu-24.04
+                    - ubuntu-24.04-arm
+
         steps:
             -   name: Clone repository
                 uses: actions/checkout@v3
@@ -73,8 +79,14 @@ jobs:
 
 
     macos-build:
-        name: Release for MacOS
-        runs-on: macos-latest
+        name: Release for MacOS (${{ matrix.os }})
+        runs-on: ${{ matrix.os }}
+        strategy:
+            matrix:
+                os:
+                    - macos-26
+                    - macos-26-intel
+
         steps:
             -   name: Clone repository
                 uses: actions/checkout@v3
@@ -137,8 +149,14 @@ jobs:
 
 
     windows-build:
-        name: Release for Windows
-        runs-on: windows-latest
+        name: Release for Windows (${{ matrix.os }})
+        runs-on: ${{ matrix.os }}
+        strategy:
+            matrix:
+                os:
+                    - windows-2025-vs2026
+                    - windows-11-vs2026-arm
+
         steps:
             -   name: Clone repository
                 uses: actions/checkout@v3
@@ -152,23 +170,15 @@ jobs:
                 shell: pwsh
                 run: cargo build --release
 
-            -   name: Add Icon
-                working-directory: ${{github.workspace}}/target/release/
-                shell: bash
-                run: |
-                    curl -L -o resource_hacker.zip http://www.angusj.com/resourcehacker/resource_hacker.zip
-                    unzip resource_hacker.zip
-                    ./ResourceHacker.exe -open bingwallpaper.exe -save with_icon.exe -action addskip -res ../../res/icon/gallery-256-win-icon.ico -mask ICONGROUP,MAINICON,
-
             -   name: Rename file
                 working-directory: ${{github.workspace}}/target/release/
                 shell: bash
-                run: mv with_icon.exe bingwallpaper-windows-$(uname -m).exe
+                run: mv bingwallpaper.exe bingwallpaper-windows-${RUNNER_ARCH,,}.exe
 
             -   name: Checksum
                 working-directory: ${{github.workspace}}/target/release/
                 shell: bash
-                run: cat bingwallpaper-windows-$(uname -m).exe | md5sum > bingwallpaper-windows-$(uname -m).md5
+                run: cat bingwallpaper-windows-${RUNNER_ARCH,,}.exe | md5sum > bingwallpaper-windows-${RUNNER_ARCH,,}.md5
 
             -   name: Retrieve release ID
                 working-directory: ${{github.workspace}}/target/release/
@@ -181,7 +191,7 @@ jobs:
                 shell: bash
                 run: |
                     export RELEASE_ID=`cat release_id`
-                    export FILE="bingwallpaper-windows-$(uname -m).exe"
+                    export FILE="bingwallpaper-windows-${RUNNER_ARCH,,}.exe"
                     export FILE_SIZE=`find $FILE -printf "%s"`
 
                     curl --request POST -H "Authorization: Bearer ${{secrets.GITHUB_TOKEN}}" -H "Content-Type: application/octet-stream" -H "Content-Length: $FILE_SIZE" \
@@ -192,7 +202,7 @@ jobs:
                 shell: bash
                 run: |
                     export RELEASE_ID=`cat release_id`
-                    export FILE="bingwallpaper-windows-$(uname -m).md5"
+                    export FILE="bingwallpaper-windows-${RUNNER_ARCH,,}.md5"
                     export FILE_SIZE=`find $FILE -printf "%s"`
 
                     curl --request POST -H "Authorization: Bearer ${{secrets.GITHUB_TOKEN}}" -H "Content-Type: application/octet-stream" -H "Content-Length: $FILE_SIZE" \
