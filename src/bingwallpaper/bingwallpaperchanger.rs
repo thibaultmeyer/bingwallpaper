@@ -84,7 +84,10 @@ impl BingWallpaperChanger {
 
         // Checks if current downloaded wallpaper is up to date
         if system_date_as_str == wallpaper_date_as_str {
-            return self.change_wallpaper();
+            if must_change_wallpaper {
+                return self.change_wallpaper();
+            }
+            return Ok(());
         }
 
         // Retrieves information from Bing API
