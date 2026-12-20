@@ -36,20 +36,20 @@ impl TextOverlay {
             .to_uppercase()
             .as_str()
         {
-            "TOP_LEFT" => (60i32, 60i32),
+            "TOP_LEFT" => (50i32, 50i32),
             "BOTTOM_LEFT" => (
-                60i32,
+                50i32,
                 configuration.image_dimension_height as i32 - (font_scale.x as i32 * 2) - 60 - 5,
             ),
             "TOP_RIGHT" => (
                 configuration.image_dimension_width as i32 - (12i32 * line2.len() as i32) - 55,
-                60i32,
+                50i32,
             ),
             "BOTTOM_RIGHT" => (
                 configuration.image_dimension_width as i32 - (12i32 * line2.len() as i32) - 55,
                 configuration.image_dimension_height as i32 - (font_scale.x as i32 * 2) - 60 - 5,
             ),
-            _ => (60i32, 60i32),
+            _ => (50i32, 50i32),
         };
 
         if let Some(offset_x) = configuration.text_overlay_position_offset_x {
