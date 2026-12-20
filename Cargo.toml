@@ -21,13 +21,13 @@ strip = true
 
 
 [dependencies]
-ab_glyph = "0.2.33"
-chrono = "0.4.46"
-clap = { version = "4.6.10", features = ["derive"] }
-confy = "2.0.0"
-image = "0.25.10"
-imageproc = "0.27.0"
-reqwest = { version = "0.13.5", features = ["blocking", "json"] }
+ab_glyph = { version = "0.2.33", default-features = false, features = ["std"] }
+chrono = { version = "0.4.46", default-features = false, features = ["std"] }
+clap = { version = "4.6.10", default-features = true, features = ["derive"] }
+confy = { version = "2.0.0", default-features = false, features = ["toml_conf"] }
+image = { version = "0.25.10", default-features = false, features = ["jpeg"] }
+imageproc = { version = "0.27.0", default-features = false, features = ["text"] }
+reqwest = { version = "0.13.5", default-features = false, features = ["blocking", "default-tls", "json", "system-proxy"] }
 serde = "1.0.230"
 serde_derive = "1.0.230"
 winit = "0.29.15"
