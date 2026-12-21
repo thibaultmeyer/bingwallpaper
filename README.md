@@ -44,8 +44,8 @@ Options:
   -l, --loop
           Keep application running. Looking for new wallpaper every 900 seconds (15 minutes).
           You can override value with `loop_interval_second` in your configuration file.
-  -w, --nowindow
-          Don't display console when not run from a CLI (Windows Only)
+  -d, --detach
+          Detaches the calling process from its console (Windows Only)
   -v, --version
           Display application version
   -h, --help
@@ -149,6 +149,16 @@ choose the one that seems best suited to you (crontab, gnome start at launch, et
 </plist>
 ```
 
+### Windows
+
+On Windows, you can simply add a shortcut to the "Startup" folder in your Start menu.
+
+> *The quickest way to access the Windows "Startup" folder is to press `Win`+`R`, then type `shell:startup` and press Enter.*
+
+**Shortcut arguments**
+```
+bingwallpaper.exe --loop --detach
+```
 
 
 ## Known issues / limitations

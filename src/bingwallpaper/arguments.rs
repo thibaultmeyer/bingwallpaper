@@ -35,11 +35,11 @@ pub struct BingWallpaperArguments {
     /// If `true`, the application will don't display console
     #[cfg(target_os = "windows")]
     #[clap(
-        long = "nowindow",
-        short = 'w',
-        help = "Don't display console when not run from a CLI"
+        long = "detach",
+        short = 'd',
+        help = "Detaches the calling process from its console"
     )]
-    pub(crate) nowindow: bool,
+    pub(crate) detach_from_its_console: bool,
 
     /// If `true`, the application must show "version" information and exit.
     #[clap(long = "version", short = 'v', help = "Display application version")]

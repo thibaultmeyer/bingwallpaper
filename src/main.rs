@@ -32,7 +32,7 @@ fn main() {
 
     // If requested, hide console
     #[cfg(target_os = "windows")]
-    if args.nowindow {
+    if args.detach_from_its_console {
         unsafe { FreeConsole() };
     }
 
