@@ -45,7 +45,7 @@ Options:
           Keep application running. Looking for new wallpaper every 900 seconds (15 minutes).
           You can override value with `loop_interval_second` in your configuration file.
   -d, --detach
-          Detaches the calling process from its console (Windows Only)
+          Detaches the process from its console (Windows Only)
   -v, --version
           Display application version
   -h, --help

@@ -37,7 +37,7 @@ pub struct BingWallpaperArguments {
     #[clap(
         long = "detach",
         short = 'd',
-        help = "Detaches the calling process from its console"
+        help = "Detaches the process from its console"
     )]
     pub(crate) detach_from_its_console: bool,
 
